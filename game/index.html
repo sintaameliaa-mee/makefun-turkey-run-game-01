@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkey Escape — Run, Gobble, Don't Get Roasted!</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <span class="hud-chip" id="hud-score">SCORE 0</span>
+      <span class="hud-chip" id="hud-corn">🌽 0</span>
+      <span class="hud-chip" id="hud-lives">❤❤❤</span>
+    </div>
+    <div class="hud-mid">
+      <div id="hud-stage">FARMYARD</div>
+      <div id="hud-track"><div id="hud-turkey">🦃</div><div id="hud-fill"></div></div>
+      <div id="hud-dist">0 m / 1000 m</div>
+    </div>
+    <div class="hud-right">
+      <span class="hud-chip warn hidden" id="hud-farmer">⚠ FARMER CLOSE!</span>
+      <button class="hud-btn" id="btn-mute" type="button" title="Mute (M)">🔊</button>
+      <button class="hud-btn" id="btn-pause" type="button" title="Pause (P)">⏸</button>
+    </div>
+  </div>
+
+  <div id="title" class="panel">
+    <div class="kicker">MAKE.FUN · TURKEY RUN GAME 01</div>
+    <h1>🦃 TURKEY<br>ESCAPE</h1>
+    <p class="tagline">Thanksgiving is coming. The farmer is coming faster.<br>
+    Run 1000&nbsp;m from the farmyard to freedom — jump the fences,<br>
+    leap the ovens, duck the carving knives, and grab every corn.</p>
+    <div class="controls">
+      <div><b>SPACE / UP / CLICK</b> — jump (hold = higher)</div>
+      <div><b>DOWN / S</b> — duck under flying knives</div>
+      <div><b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>R</b> restart</div>
+    </div>
+    <button id="btn-start" type="button">▶ START THE ESCAPE</button>
+    <p class="hint">3 lives. Stumble and the farmer closes in — if he grabs you, a life is gone.<br>
+    Every 10 corn earns a life back. Reach 1000&nbsp;m and you are free!</p>
+  </div>
+
+  <div id="end" class="panel hidden">
+    <div class="kicker" id="end-kicker">THE END</div>
+    <h1 id="end-title">ESCAPED!</h1>
+    <p class="tagline" id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="btn-again" type="button">↻ RUN AGAIN (R)</button>
+    <p class="hint">Tip: clean jumps push the farmer back. Corn is life.</p>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
